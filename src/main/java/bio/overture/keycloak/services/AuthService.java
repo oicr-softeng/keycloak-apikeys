@@ -11,7 +11,6 @@ import org.keycloak.authorization.AuthorizationProvider;
 import org.keycloak.authorization.Decision;
 import org.keycloak.authorization.admin.PolicyEvaluationService;
 import org.keycloak.authorization.common.DefaultEvaluationContext;
-import org.keycloak.authorization.common.UserModelIdentity;
 import org.keycloak.authorization.identity.Identity;
 import org.keycloak.authorization.model.Resource;
 import org.keycloak.authorization.model.ResourceServer;
@@ -121,7 +120,7 @@ public class AuthService {
 
     AuthorizationProvider authorizationProvider = session.getProvider(AuthorizationProvider.class);
 
-    UserModelIdentity identity = new UserModelIdentity(auth.getClient().getRealm(), auth.getUser());
+    Identity identity = new UserIdentity(auth.getClient().getRealm(), auth.getUser());
 
     boolean scopesAreValid =
         scopes.stream()
